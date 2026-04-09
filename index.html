@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodrigo Martins | Engenheiro Front-End Sênior</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name="view-transition" content="same-origin">
+    <style>
+        @view-transition { navigation: auto; }
+        :root {
+            --charcoal: #1A1A1A;
+            --teal: #00D4AA;
+            --soft-orange: #FF9D66;
+            --gentle-blue: #6DB3F2;
+            --border-color: #E5E5E5;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .tech-badge {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: var(--charcoal);
+            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: pulse-light 4s infinite ease-in-out;
+        }
+        @keyframes pulse-light {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(0.98); }
+        }
+        .tech-badge:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+            transform: translateY(-1px);
+            background: white;
+        }
+        .nav-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            text-transform: lowercase;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-link:hover {
+            color: var(--teal);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--teal);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--gentle-blue);
+            display: block;
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .project-card:hover {
+            border-color: var(--teal);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.1), 0 4px 10px -5px rgba(0, 0, 0, 0.05);
+            transform: translateY(-4px);
+        }
+        .project-card:hover .project-overlay {
+            opacity: 0.03;
+        }
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--teal), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+        .btn-primary {
+            background-color: var(--charcoal);
+            color: white;
+            border-radius: 6px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-primary:hover {
+            color: white;
+            box-shadow: 0 8px 20px -6px rgba(0, 212, 170, 0.4);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 100%;
+            background: linear-gradient(90deg, var(--charcoal), var(--teal));
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+        .btn-primary:hover::before {
+            width: 100%;
+        }
+        .btn-secondary {
+            border: 1px solid var(--charcoal);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        .btn-secondary:hover {
+            border-color: var(--soft-orange);
+            color: var(--soft-orange);
+            background-color: rgba(255, 157, 102, 0.05);
+        }
+        .gradient-heading {
+            background: linear-gradient(135deg, var(--charcoal) 40%, var(--teal) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-dot-pattern {
+            background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .bg-grid-pattern {
+            background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .bg-diagonal-pattern {
+            background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 12px);
+        }
+        .gradient-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), var(--teal), var(--border-color), transparent);
+            opacity: 0.4;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        ::selection {
+            background-color: var(--teal);
+            color: white;
+        }
+    </style>
+</head>
+<body class="relative">
+    <div class="min-h-screen flex flex-col" data-env="production" data-version="2.2.0">
+        
+        <!-- Navigation -->
+        <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+            <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-[#1A1A1A] flex items-center justify-center rounded-sm">
+                        <span class="text-white font-mono font-bold text-sm">RM</span>
+                    </div>
+                    <span class="font-bold tracking-tighter text-lg uppercase hidden sm:block">Rodrigo Martins</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" id="nav-about" class="nav-link">01. sobre</a>
+                    <a href="#experience" id="nav-exp" class="nav-link">02. carreira</a>
+                    <a href="#apps" id="nav-apps" class="nav-link">03. ecossistema</a>
+                    <a href="#more-experience" id="nav-projects" class="nav-link">04. histórico</a>
+                </div>
+                <a href="#contact" id="nav-contact-btn" class="btn-primary px-5 py-2 text-xs font-mono font-bold uppercase">contact.init()</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="relative pt-48 pb-32 px-6 border-b border-gray-100 overflow-hidden bg-gradient-to-br from-white via-white to-[#F0FDFB]/20 bg-grid-pattern">
+            <!-- Easter Egg: Hidden comment snippet as decoration -->
+            <div class="absolute top-32 right-10 font-mono text-[10px] text-gray-300 pointer-events-none hidden lg:block">
+                &lt;div class="brain-cell"&gt;<br>&nbsp;&nbsp;console.log("Building wonders...");<br>&lt;/div&gt;
+            </div>
+            <div class="max-w-5xl mx-auto">
+                <span class="font-mono text-xs text-[#00D4AA] mb-4 block animate-pulse">// 8+ anos construindo produtos digitais</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-8 tracking-tighter leading-none gradient-heading">
+                    Engenheiro Front-End Sênior com visão de produto e foco em escala.
+                </h1>
+                
+                <p class="text-gray-500 max-w-3xl mb-12 text-lg md:text-xl font-medium">
+                    Especialista em <span class="text-[#FF9D66]">React, Next.js, TypeScript e React Native</span>, com atuação em produtos corporativos na Embraer e no Itaú Unibanco, além de um ecossistema próprio com 60+ apps publicados e mais de 500 mil downloads orgânicos.
+                </p>
+
+                <div class="flex flex-wrap gap-3 mb-20">
+                    <span class="tech-badge">React.js</span>
+                    <span class="tech-badge">Next.js</span>
+                    <span class="tech-badge">TypeScript</span>
+                    <span class="tech-badge">Micro-frontends</span>
+                    <span class="tech-badge">React Native</span>
+                    <span class="tech-badge">Node.js</span>
+                    <span class="font-mono text-[10px] text-gray-300 self-center">[stack_overflow_free: true]</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#experience" id="hero-view-projects" class="btn-primary px-10 py-4 font-mono font-bold text-sm uppercase text-center">
+                        ver_experiencia()
+                    </a>
+                    <a href="#contact" id="hero-contact" class="btn-secondary px-10 py-4 font-mono font-bold text-sm uppercase text-center">
+                        falar_comigo.sh
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="gradient-divider"></div>
+
+        <!-- About Section -->
+        <section id="about" class="relative py-32 px-6 border-b border-gray-100 bg-[#F0F9FF]/10 bg-dot-pattern reveal-on-scroll">
+            <div class="absolute left-10 bottom-20 font-mono text-[9px] text-gray-300 pointer-events-none">
+                01010010 01001101 00101111 01000001 01010010 01000011 01001000
+            </div>
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
+                <div class="order-2 lg:order-1">
+                    <span class="section-label">[01] SOBRE</span>
+                    <h2 class="text-4xl font-bold mb-8 tracking-tight gradient-heading">Engenharia, produto e execução ponta a ponta.</h2>
+                    <div class="space-y-6 text-gray-600 text-lg">
+                        <p>
+                            Atuo há mais de 8 anos criando experiências digitais para e-commerce, plataformas corporativas e produtos próprios, equilibrando arquitetura escalável, performance e usabilidade.
+                        </p>
+                        <p>
+                            Na <span class="text-[#1A1A1A] font-semibold">Embraer</span> e no <span class="text-[#1A1A1A] font-semibold">Itaú Unibanco</span>, participei de iniciativas críticas com foco em padrões de interface, acessibilidade e evolução de front-end. Em paralelo, como <span class="text-[#FF9D66] font-semibold italic">Indie Builder</span>, publiquei apps com distribuição orgânica e estratégia de monetização.
+                        </p>
+                    </div>
+                    <div class="mt-12 grid grid-cols-2 gap-8 border-t border-gray-200 pt-8">
+                        <div>
+                            <div class="text-3xl font-bold font-mono text-[#6DB3F2]">8+</div>
+                            <div class="text-[10px] font-mono uppercase text-gray-400 mt-1">Anos de Experiência</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold font-mono text-[#6DB3F2]">500k+</div>
+                            <div class="text-[10px] font-mono uppercase text-gray-400 mt-1">Downloads Orgânicos</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="relative group">
+                        <div class="absolute -top-4 -right-4 font-mono text-[9px] text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity">
+                            /* alt: portrait_v2.jpg */
+                        </div>
+                        <div class="w-full aspect-square border border-gray-200 p-3 bg-white rounded-lg shadow-sm group-hover:shadow-md transition-shadow relative z-10">
+                            <img src="./images/0fd64583-5e38-486e-887c-4190ca2cb22b.jpg" alt="Rodrigo Martins" class="w-full h-full object-cover grayscale rounded-sm filter hover:grayscale-0 transition-all duration-500">
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 w-full h-full bg-[#00D4AA]/5 -z-10 rounded-lg"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="gradient-divider"></div>
+
+        <!-- Experience Timeline -->
+        <section id="experience" class="relative py-32 px-6 border-b border-gray-100 bg-[#FFF8F5]/10 bg-diagonal-pattern reveal-on-scroll">
+            <div class="max-w-4xl mx-auto">
+                <span class="section-label">[02] EXPERIÊNCIA</span>
+                <h2 class="text-4xl font-bold mb-20 tracking-tight gradient-heading">Trajetória Profissional</h2>
+                
+                <div class="space-y-16">
+                    <!-- Exp 1 -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative p-8 bg-white/40 border border-white/60 backdrop-blur-sm rounded-lg">
+                        <div class="font-mono text-xs text-gray-400">JUL 2024 — O MOMENTO</div>
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                Engenheiro de Software Senior | Front End
+                                <span class="w-2 h-2 rounded-full bg-[#00D4AA]"></span>
+                            </h3>
+                            <p class="text-[#6DB3F2] font-mono text-sm mb-4">Iteris Consultoria e Software</p>
+                            <ul class="space-y-3 text-gray-500 text-sm">
+                                <li class="flex gap-3"><span class="text-[#00D4AA] font-bold">$</span> Alocado no cliente Embraer, desenvolvendo interfaces Front End robustas e escaláveis utilizando Angular 17.</li>
+                                <li class="flex gap-3"><span class="text-[#00D4AA] font-bold">$</span> Desenvolvimento de componentes reutilizáveis para melhorar a manutenção do código.</li>
+                                <li class="flex gap-3"><span class="text-[#00D4AA] font-bold">$</span> Colaboração próxima com equipes de UX/UI para garantir a experiência de usuário de alta qualidade.</li>
+                                <li class="flex gap-3"><span class="text-[#00D4AA] font-bold">$</span> Aplicação das melhores práticas de performance e acessibilidade.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Exp 2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 opacity-90 hover:opacity-100 transition-all p-8 bg-white/60 border border-gray-100 rounded-lg">
+                        <div class="font-mono text-xs text-gray-400">NOV 2022 — FEV 2024</div>
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl font-bold">Engenheiro de Software Senior | Front End</h3>
+                            <p class="text-gray-400 font-mono text-sm mb-4">Itaú Unibanco</p>
+                            <ul class="space-y-3 text-gray-500 text-sm">
+                                <li class="flex gap-3"><span class="text-gray-400 font-bold">$</span> Desenvolvimento e implementação de mecanismos de teste A/B para validação contínua de features em projetos Node.js.</li>
+                                <li class="flex gap-3"><span class="text-gray-400 font-bold">$</span> Manutenção e evolução de aplicações front end usando Angular, com foco em escalabilidade e performance.</li>
+                                <li class="flex gap-3"><span class="text-gray-400 font-bold">$</span> Integração de soluções de Cloud Computing utilizando AWS para suportar a infraestrutura das aplicações.</li>
+                                <li class="flex gap-3"><span class="text-gray-400 font-bold">$</span> Mentoria para equipe front end, auxiliando na adoção de boas práticas e padrões de código.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Exp 3 -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 p-8 bg-white/60 border border-gray-100 rounded-lg">
+                        <div class="font-mono text-xs text-gray-400">MAR 2022 — NOV 2022</div>
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl font-bold">Desenvolvedor Front End Senior</h3>
+                            <p class="text-[#6DB3F2] font-mono text-sm mb-4">Lojas Renner S.A.</p>
+                            <ul class="space-y-3 text-gray-500 text-sm">
+                                <li class="flex gap-3"><span class="text-[#6DB3F2] font-bold">$</span> Desenvolvimento de landing pages institucionais responsivas utilizando Vue.js para campanhas de marketing.</li>
+                                <li class="flex gap-3"><span class="text-[#6DB3F2] font-bold">$</span> Manutenção e melhorias de e-commerce com React.js e Next.js, aumentando a performance e experiência do usuário.</li>
+                                <li class="flex gap-3"><span class="text-[#6DB3F2] font-bold">$</span> Criação e manutenção de aplicativos móveis híbridos usando React Native, ampliando o engajamento dos usuários.</li>
+                                <li class="flex gap-3"><span class="text-[#6DB3F2] font-bold">$</span> Colaboração interdisciplinar com equipes de design, backend e marketing para entregar soluções completas.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Exp 4 -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 p-8 bg-white/60 border border-gray-100 rounded-lg">
+                        <div class="font-mono text-xs text-gray-400">OUT 2020 — FEV 2022</div>
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl font-bold">Desenvolvedor Front End Pleno</h3>
+                            <p class="text-[#FF9D66] font-mono text-sm mb-4">Conube - Escritório de Contabilidade Online</p>
+                            <ul class="space-y-3 text-gray-500 text-sm">
+                                <li class="flex gap-3"><span class="text-[#FF9D66] font-bold">$</span> Criação de sistema corporativo utilizando React, Next.js e Material UI, otimizando o processo de abertura de empresas.</li>
+                                <li class="flex gap-3"><span class="text-[#FF9D66] font-bold">$</span> Implementação de testes automatizados com Jest e React Testing Library, assegurando alta qualidade de código.</li>
+                                <li class="flex gap-3"><span class="text-[#FF9D66] font-bold">$</span> Atuação focada em melhorar a usabilidade e performance do sistema, contribuindo para a satisfação dos clientes.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Exp 5 -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 p-8 bg-white/60 border border-gray-100 rounded-lg">
+                        <div class="font-mono text-xs text-gray-400">SET 2018 — OUT 2020</div>
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl font-bold">Desenvolvedor Front End</h3>
+                            <p class="text-gray-400 font-mono text-sm mb-4">Xvision Tecnologia S/A</p>
+                            <ul class="space-y-3 text-gray-500 text-sm">
+                                <li class="flex gap-3"><span class="text-gray-400 font-bold">$</span> Desenvolvimento de aplicações web e integrações utilizando Javascript e React.js, com foco em soluções escaláveis.</li>
+                                <li class="flex gap-3"><span class="text-gray-400 font-bold">$</span> Desenvolvimento de apps móveis para iOS e Android utilizando React Native, ampliando a base de usuários.</li>
+                                <li class="flex gap-3"><span class="text-gray-400 font-bold">$</span> Criação e manutenção de websites institucionais e e-commerce com PHP, Wordpress e Woocomerce.</li>
+                                <li class="flex gap-3"><span class="text-gray-400 font-bold">$</span> Atuação em projetos que exigiam alta performance e otimização SEO.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="gradient-divider"></div>
+
+        <!-- Mobile Apps (Indie Builder) -->
+        <section id="apps" class="relative py-32 px-6 border-b border-gray-100 bg-[#F0FDFA]/10 bg-grid-pattern reveal-on-scroll">
+            <div class="max-w-7xl mx-auto">
+                <span class="section-label">[03] ECOSSISTEMA</span>
+                <div class="flex flex-col lg:flex-row justify-between items-start gap-12 mb-20">
+                    <div class="max-w-2xl">
+                        <h2 class="text-4xl font-bold mb-6 tracking-tight gradient-heading">Ecossistema próprio de apps e crescimento orgânico</h2>
+                        <p class="text-gray-500 text-lg leading-relaxed">Além do ambiente corporativo, construo produtos mobile end-to-end — da ideia ao ranking da loja — combinando engenharia, ASO e monetização sustentável.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 w-full lg:w-auto">
+                        <div class="border border-gray-200 p-6 bg-white/80 backdrop-blur-sm rounded-lg shadow-sm">
+                            <div class="text-3xl font-bold font-mono text-[#FF9D66]">60+</div>
+                            <div class="text-[9px] font-mono uppercase text-gray-400 tracking-wider">Apps Publicados</div>
+                        </div>
+                        <div class="border border-gray-200 p-6 bg-white/80 backdrop-blur-sm rounded-lg shadow-sm">
+                            <div class="text-3xl font-bold font-mono text-[#00D4AA]">500k+</div>
+                            <div class="text-[9px] font-mono uppercase text-gray-400 tracking-wider">Downloads Orgânicos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border border-gray-100 rounded-lg overflow-hidden shadow-sm">
+                    <div class="p-12 border-r border-b border-gray-100 bg-white/90 hover:bg-white transition-colors">
+                        <iconify-icon icon="lucide:smartphone" class="text-3xl mb-8 text-[#00D4AA]"></iconify-icon>
+                        <h3 class="text-sm font-bold mb-4 uppercase tracking-widest">React Native</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed">Publicação contínua de apps mobile com foco em performance, releases estáveis e evolução rápida de produto.</p>
+                    </div>
+                    <div class="p-12 border-r border-b border-gray-100 bg-white/90 hover:bg-white transition-colors">
+                        <iconify-icon icon="lucide:search-code" class="text-3xl mb-8 text-[#FF9D66] font-bold"></iconify-icon>
+                        <h3 class="text-sm font-bold mb-4 uppercase tracking-widest">ASO & Discovery</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed">Estratégias de descoberta orgânica para aumentar alcance e posicionamento nas lojas sem mídia pesada.</p>
+                    </div>
+                    <div class="p-12 border-b border-gray-100 bg-white/90 hover:bg-white transition-colors">
+                        <iconify-icon icon="lucide:badge-dollar-sign" class="text-3xl mb-8 text-[#6DB3F2]"></iconify-icon>
+                        <h3 class="text-sm font-bold mb-4 uppercase tracking-widest">Monetização</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed">Modelos com Ads, assinatura e otimização de retenção para sustentar produtos reais com visão de negócio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="gradient-divider"></div>
+
+        <!-- Additional Experience -->
+        <section id="more-experience" class="relative py-32 px-6 border-b border-gray-100 bg-white bg-dot-pattern reveal-on-scroll">
+            <div class="max-w-7xl mx-auto">
+                <span class="section-label">[04] MAIS EXPERIÊNCIAS</span>
+                <h2 class="text-4xl font-bold mb-20 tracking-tight gradient-heading">Outras atuações profissionais</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="project-card relative p-8">
+                        <div class="project-overlay"></div>
+                        <iconify-icon icon="lucide:shopping-cart" class="text-3xl mb-6 text-[#00D4AA]"></iconify-icon>
+                        <h3 class="text-xl font-bold mb-4 uppercase">E-commerce & Headless</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Atuação em experiências de catálogo, conta, checkout e jornadas de compra com foco em usabilidade, componentização e evolução contínua do front-end.</p>
+                    </div>
+
+                    <div class="project-card relative p-8">
+                        <div class="project-overlay"></div>
+                        <iconify-icon icon="lucide:blocks" class="text-3xl mb-6 text-[#FF9D66]"></iconify-icon>
+                        <h3 class="text-xl font-bold mb-4 uppercase">Design Systems & Acessibilidade</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Criação de padrões reutilizáveis, interfaces consistentes e boas práticas de acessibilidade para ambientes com múltiplos times e produtos.</p>
+                    </div>
+
+                    <div class="project-card relative p-8">
+                        <div class="project-overlay"></div>
+                        <iconify-icon icon="lucide:rocket" class="text-3xl mb-6 text-[#6DB3F2]"></iconify-icon>
+                        <h3 class="text-xl font-bold mb-4 uppercase">SaaS & Produtos Autorais</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Construção de produtos com autenticação, monetização, dashboards e ciclos rápidos de validação, conectando tecnologia, produto e crescimento.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-40 px-6 border-b border-gray-100 bg-gradient-to-t from-white to-[#F0F9FF]/20 relative">
+            <div class="absolute inset-0 opacity-[0.05] pointer-events-none grayscale">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="black" stroke-width="1"/></pattern></defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+                </svg>
+            </div>
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="font-mono text-[#6DB3F2] mb-6 block tracking-[0.2em] font-bold text-xs underline decoration-wavy decoration-[#00D4AA]/30">// OPEN_FOR_NEW_COMMITS</span>
+                <h2 class="text-5xl md:text-7xl font-extrabold mb-10 tracking-tighter leading-tight gradient-heading">Vamos construir algo relevante?</h2>
+                <p class="text-gray-500 text-lg md:text-xl mb-16 max-w-2xl mx-auto font-medium">Disponível para projetos de front-end, arquitetura de interfaces, produtos digitais e parcerias com foco em impacto real.</p>
+                
+                <div class="flex flex-col items-center gap-10">
+                    <a href="https://github.com/drigomartins" target="_blank" rel="noreferrer" id="cta-footer" class="btn-primary px-16 py-6 font-mono font-bold text-lg uppercase">
+                        open_github()
+                    </a>
+                    
+                    <div class="flex flex-wrap justify-center gap-4 mt-4">
+                        <a href="https://github.com/drigomartins" target="_blank" rel="noreferrer" id="github-link" class="btn-secondary px-6 py-3 font-mono font-bold text-xs uppercase">
+                            github_profile
+                        </a>
+                        <a href="#more-experience" id="linkedin-link" class="btn-secondary px-6 py-3 font-mono font-bold text-xs uppercase">
+                            ver_historico()
+                        </a>
+                    </div>
+                    <div class="font-mono text-[9px] text-gray-400 mt-4">
+                        [status: available] [ping: 12ms] [os: human_front_end]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-12 px-6 bg-white">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-4">
+                    <div class="w-8 h-8 bg-gray-50 border border-gray-100 flex items-center justify-center rounded-sm">
+                        <span class="text-[#1A1A1A] font-mono font-bold text-xs uppercase">RM</span>
+                    </div>
+                    <span class="text-[10px] font-mono text-gray-400 uppercase tracking-widest">© 2026 Rodrigo Martins // visual_v2.3</span>
+                </div>
+                <div class="flex gap-8 text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
+                    <a href="#experience" id="footer-resume" class="hover:text-[#FF9D66] transition-colors">experience</a>
+                    <a href="#apps" id="footer-playstore" class="hover:text-[#00D4AA] transition-colors">mobile_apps</a>
+                    <a href="https://github.com/drigomartins" target="_blank" rel="noreferrer" id="footer-legal" class="hover:text-[#6DB3F2] transition-colors">github</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Easter Egg: Random console message on load
+        window.addEventListener('load', () => {
+            console.log("%c Hey Dev! %c Olhando embaixo do capô? ", "color: white; background: #00D4AA; font-weight: bold; font-size: 1.2rem;", "color: #00D4AA; font-weight: bold;");
+            console.log("Easter Egg found: Rodrigo is currently looking for exciting projects.");
+        });
+
+        // Intersection Observer for reveal on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
